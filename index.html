@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sridhar R — Engineering Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f4f0e8;
+    --cream: #f4f0e8;
+    --amber: #e8a020;
+    --amber-dim: #c47e10;
+    --steel: #2a3540;
+    --mid: #6b7c8a;
+    --accent: #ff5c35;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NOISE OVERLAY ─── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ─── HEADER / HERO ─── */
+  header {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -120px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    border: 2px solid var(--amber);
+    opacity: 0.12;
+    pointer-events: none;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: 60px;
+    right: 80px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 1px solid var(--amber);
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-transform: uppercase;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--cream); }
+
+  .hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4rem 0 2rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--amber);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 6rem);
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    font-weight: 900;
+    color: var(--cream);
+    margin-bottom: 0.2em;
+  }
+
+  h1 span { color: var(--amber); }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: var(--mid);
+    max-width: 520px;
+    margin-top: 1.5rem;
+    line-height: 1.7;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 1rem 2.2rem;
+    border: 1px solid;
+    transition: all 0.25s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: var(--black);
+  }
+  .btn-primary:hover { background: transparent; color: var(--amber); }
+  .btn-secondary {
+    background: transparent;
+    border-color: #333;
+    color: var(--mid);
+  }
+  .btn-secondary:hover { border-color: var(--cream); color: var(--cream); }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #1a1a1a;
+    animation: fadeUp 1s ease 0.5s both;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    color: var(--amber);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-top: 0.3rem;
+  }
+
+  /* ─── SCROLL INDICATOR ─── */
+  .scroll-hint {
+    writing-mode: vertical-rl;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--mid);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: fadeUp 1s ease 0.8s both;
+  }
+  .scroll-hint::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--mid), transparent);
+    animation: scrollLine 1.5s ease-in-out infinite;
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 3rem; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--amber);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 3rem;
+  }
+
+  /* ─── ABOUT ─── */
+  #about {
+    border-top: 1px solid #1a1a1a;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    color: #9aacb8;
+    font-size: 1.05rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-text p strong { color: var(--cream); font-weight: 500; }
+
+  .about-highlight {
+    border-left: 2px solid var(--amber);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+    font-size: 1.15rem;
+    color: var(--cream);
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  .contact-card {
+    background: #111;
+    border: 1px solid #1e1e1e;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+  }
+  .contact-icon {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    color: var(--amber);
+  }
+  .contact-item a {
+    color: #9aacb8;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover { color: var(--amber); }
+
+  /* ─── EXPERIENCE ─── */
+  #experience { border-top: 1px solid #1a1a1a; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--amber), transparent);
+  }
+
+  .job {
+    position: relative;
+    padding-bottom: 3.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .job.visible { opacity: 1; transform: translateY(0); }
+
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -2rem;
+    top: 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 12px var(--amber);
+  }
+
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.5rem;
+  }
+
+  .job-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--cream);
+  }
+
+  .job-company {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4rem;
+  }
+
+  .job-date {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--mid);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid #2a2a2a;
+    height: fit-content;
+  }
+
+  .job ul {
+    margin-top: 1rem;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .job li {
+    font-size: 0.9rem;
+    color: #7a8f9e;
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .job li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    opacity: 0.5;
+  }
+
+  /* ─── SKILLS ─── */
+  #skills {
+    border-top: 1px solid #1a1a1a;
+    background: #070707;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .skill-card {
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 2rem;
+    transition: border-color 0.25s, transform 0.25s;
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s;
+  }
+  .skill-card.visible { opacity: 1; transform: translateY(0); }
+  .skill-card:hover { border-color: var(--amber); }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .skill-desc {
+    font-size: 0.82rem;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ─── COMPETENCIES ─── */
+  #competencies {
+    border-top: 1px solid #1a1a1a;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cream);
+    border: 1px solid #2a2a2a;
+    padding: 0.6rem 1.2rem;
+    transition: border-color 0.2s, color 0.2s;
+    opacity: 0;
+    animation: tagFade 0.4s ease both;
+  }
+  .tag:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ─── EDUCATION ─── */
+  #education { border-top: 1px solid #1a1a1a; }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .edu-card {
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 2.5rem;
+    border-left: 3px solid var(--amber);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .edu-card.visible { opacity: 1; transform: translateX(0); }
+
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.5rem;
+  }
+  .edu-inst {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--amber);
+    margin-bottom: 0.4rem;
+  }
+  .edu-year {
+    font-size: 0.82rem;
+    color: var(--mid);
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid #1a1a1a;
+    padding: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--mid);
+    letter-spacing: 0.15em;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6); }
+  }
+  @keyframes tagFade {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    header { padding: 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    #about { grid-template-columns: 1fr; gap: 3rem; }
+    .edu-grid { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    .hero-stats { gap: 2rem; flex-wrap: wrap; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <nav>
+    <div class="logo">SR // Portfolio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+    </ul>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Maintenance Engineering Professional</div>
+    <h1>SRIDHAR<br><span>R.</span></h1>
+    <p class="hero-sub">9 years of expertise in electrical, HVAC, BMS and building systems. Delivering high-performance facility operations across international hospitality and industrial environments.</p>
+    <div class="hero-cta">
+      <a href="mailto:sridharrenganathan03@gmail.com" class="btn btn-primary">Get in Touch</a>
+      <a href="#experience" class="btn btn-secondary">View Experience</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">9+</div>
+      <div class="stat-label">Years Experience</div>
+    </div>
+    <div>
+      <div class="stat-num">95%</div>
+      <div class="stat-label">KPI Performance</div>
+    </div>
+    <div>
+      <div class="stat-num">3</div>
+      <div class="stat-label">Countries Worked</div>
+    </div>
+
+    <div style="margin-left: auto;">
+      <div class="scroll-hint">Scroll</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about">
+  <div class="about-text">
+    <div class="section-label">Profile</div>
+    <h2>WHO I AM</h2>
+    <p>An accomplished electrical and electronics professional with <strong>9 years of hands-on experience</strong> specialising in installation, service, and maintenance of complex building systems.</p>
+
+    <div class="about-highlight">"Achieved a 95% performance-to-goals rating across all KPIs at Copthorne Tara Hotel London — a testament to precision, reliability and service excellence."</div>
+
+    <p>Proficient in troubleshooting, repairing, and building <strong>electrical, electronic, HVAC, and BMS systems</strong>. Extensive experience maintaining hotel operations including room PPM, cable laying, termination, and power distribution.</p>
+    <p>Committed to continuous skill enhancement, health & safety compliance, and maintaining the highest standards of service delivery in complex operational environments.</p>
+  </div>
+
+  <div>
+    <div class="section-label">Contact</div>
+    <h2>REACH ME</h2>
+    <div class="contact-card">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:0.3rem;">Email</div>
+          <a href="mailto:sridharrenganathan03@gmail.com">sridharrenganathan03@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:0.3rem;">UK</div>
+          <a href="tel:+447407035087">+44 7407 035087</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">⌖</div>
+        <div>
+          <div style="font-size:0.72rem;color:var(--mid);letter-spacing:0.1em;text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:0.3rem;">Address</div>
+          <span style="color:#9aacb8;font-size:0.88rem;">Cromwell Mansions, Cromwell Road, SW5 0SD, London</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ EXPERIENCE ═══════════════ -->
+<section id="experience">
+  <div class="section-label">Career Timeline</div>
+  <h2>EXPERIENCE</h2>
+
+  <div class="timeline">
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Copthorne Tara Hotel / Millennium Group · London & Gatwick</div>
+          <div class="job-title">Maintenance Engineer</div>
+        </div>
+        <div class="job-date">Present</div>
+      </div>
+      <ul>
+        <li>Oversee hotel operational tasks including monthly compliance, routine room PPM, and full electrical maintenance.</li>
+        <li>Manage PPM for electrical, electronic, mechanical and plumbing systems including MV and LV distribution.</li>
+        <li>Handle installation of standby power systems, UPS, CCTV, and network infrastructure.</li>
+        <li>Conduct boiler, heating and ventilation maintenance; supervise contractor teams for timely delivery.</li>
+        <li>Maintain AV equipment, network switches, cable infrastructure, and troubleshoot issues.</li>
+        <li>Raise Purchase Orders, manage vendors, ensure health & safety compliance and emergency response.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Emerald Resorts & Spa · Maldives</div>
+          <div class="job-title">Electrical & Electronic Technician</div>
+        </div>
+        <div class="job-date">Jan 2023 – Jun 2023</div>
+      </div>
+      <ul>
+        <li>Installed and repaired electrical/electronic components including audio/video equipment and amplifiers.</li>
+        <li>Conducted mechanical machinery maintenance and power system testing.</li>
+        <li>Trained junior technicians in troubleshooting, circuit board repair, and encryption procedures.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Rathinam Group (Sathika Powers) · India</div>
+          <div class="job-title">Electrical Supervisor</div>
+        </div>
+        <div class="job-date">Jun 2020 – Dec 2022</div>
+      </div>
+      <ul>
+        <li>Led troubleshooting, diagnostics and repairs for electrical distribution systems.</li>
+        <li>Prepared and evaluated plans during schematic design and pre-construction phases.</li>
+        <li>Supervised contractors and assisted in project planning, progress reporting and closeout documentation.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Fairmont Island Resort Groups · Maldives</div>
+          <div class="job-title">AV Technician / Electrician</div>
+        </div>
+        <div class="job-date">Dec 2019 – Mar 2020</div>
+      </div>
+      <ul>
+        <li>Installed and maintained AV equipment, ensuring proper functioning across resort facilities.</li>
+        <li>Performed electrical and electronic repairs and installations in a luxury resort setting.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Filtheyo Island Resort · Maldives</div>
+          <div class="job-title">Electrician</div>
+        </div>
+        <div class="job-date">Aug 2019 – Oct 2019</div>
+      </div>
+      <ul>
+        <li>Responsible for electrical maintenance and installation tasks across the resort.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Novelty Printers & Publishers Pvt. Ltd · Maldives</div>
+          <div class="job-title">Electrician</div>
+        </div>
+        <div class="job-date">Aug 2017 – Jun 2019</div>
+      </div>
+      <ul>
+        <li>Performed electrical installation and repair duties in a commercial environment.</li>
+      </ul>
+    </div>
+
+    <div class="job">
+      <div class="job-header">
+        <div>
+          <div class="job-company">Sri Durga Electrical Pvt. Ltd · India</div>
+          <div class="job-title">Electrician</div>
+        </div>
+        <div class="job-date">Jul 2014 – Jul 2017</div>
+      </div>
+      <ul>
+        <li>Performed electrical installations, repairs, and maintenance across multiple locations.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ SKILLS ═══════════════ -->
+<section id="skills">
+  <div class="section-label">Expertise Areas</div>
+  <h2>SKILLS</h2>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">⚡</div>
+      <div class="skill-name">Electrical Systems</div>
+      <div class="skill-desc">MV & LV distribution systems, power installation, schematics interpretation, fault-finding, and test instrument proficiency.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌡</div>
+      <div class="skill-name">HVAC & Mechanical</div>
+      <div class="skill-desc">Boilers, heating, ventilation, air conditioning, pumps, generators, and all-round mechanical maintenance.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🏗</div>
+      <div class="skill-name">BMS & Building Systems</div>
+      <div class="skill-desc">Building Management Systems monitoring, CCTV, networking installations, UPS, and standby power systems.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🎙</div>
+      <div class="skill-name">AV & Electronics</div>
+      <div class="skill-desc">Audio/visual equipment installation, amplifier repair, circuit board soldering, and network switch maintenance.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-name">Project & PPM Management</div>
+      <div class="skill-desc">Planned Preventative Maintenance, SOW creation, vendor management, Purchase Orders, and engineering documentation.</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡</div>
+      <div class="skill-name">Health & Safety</div>
+      <div class="skill-desc">Regulatory compliance, risk assessments, record-keeping, emergency response, and contractor supervision.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ COMPETENCIES ═══════════════ -->
+<section id="competencies">
+  <div class="section-label">Core Competencies</div>
+  <h2>WHAT I DO</h2>
+
+  <div class="tags" id="tagContainer">
+    <div class="tag" style="animation-delay:0.05s">Medium Voltage Systems</div>
+    <div class="tag" style="animation-delay:0.10s">Low Voltage Systems</div>
+    <div class="tag" style="animation-delay:0.15s">Electrical Codes</div>
+    <div class="tag" style="animation-delay:0.20s">Predictive Technologies</div>
+    <div class="tag" style="animation-delay:0.25s">OPERA PMS</div>
+    <div class="tag" style="animation-delay:0.30s">MS Office Suite</div>
+    <div class="tag" style="animation-delay:0.35s">Troubleshooting</div>
+    <div class="tag" style="animation-delay:0.40s">Fault-Finding</div>
+    <div class="tag" style="animation-delay:0.45s">Electrical Schematics</div>
+    <div class="tag" style="animation-delay:0.50s">HVAC Maintenance</div>
+    <div class="tag" style="animation-delay:0.55s">BMS</div>
+    <div class="tag" style="animation-delay:0.60s">Plumbing Systems</div>
+    <div class="tag" style="animation-delay:0.65s">Emergency Response</div>
+    <div class="tag" style="animation-delay:0.70s">PPM Planning</div>
+    <div class="tag" style="animation-delay:0.75s">CCTV Networking</div>
+    <div class="tag" style="animation-delay:0.80s">Staff Mentoring</div>
+    <div class="tag" style="animation-delay:0.85s">Vendor Management</div>
+    <div class="tag" style="animation-delay:0.90s">Raising Purchase Orders</div>
+    <div class="tag" style="animation-delay:0.95s">Project Management</div>
+    <div class="tag" style="animation-delay:1.00s">Risk Assessments</div>
+  </div>
+</section>
+
+<!-- ═══════════════ EDUCATION ═══════════════ -->
+<section id="education">
+  <div class="section-label">Qualifications</div>
+  <h2>EDUCATION</h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Diploma in Electrical & Electronics Technology (DEET)</div>
+      <div class="edu-year">2015 – 2017</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-inst">Government ITI Institution · India</div>
+      <div class="edu-degree">BA · ITI Fitter</div>
+      <div class="edu-year">2013 – 2015</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-name">Sridhar R.</div>
+  <div class="footer-copy">© 2026 · Maintenance Engineering Professional · London, UK</div>
+</footer>
+
+<script>
+  // Intersection Observer for scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.job, .skill-card, .edu-card').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
